@@ -34,7 +34,7 @@ function parisTomorrow() {
 
 async function loadTomorrowEvents(tomorrow) {
   const found = [];
-  for (const file of ['planning.json', 'planning-novembre.json', 'planning-decembre.json']) {
+  for (const file of ['planning.json', 'planning-novembre.json', 'planning-decembre.json', 'planning-janvier.json']) {
     try {
       const res = await fetch(`${SITE_URL}/data/${file}`);
       if (!res.ok) continue;
@@ -56,12 +56,14 @@ const NOTES = {
   define: "Des chaussettes antidérapantes sont obligatoires pour la séance (vente possible sur place).",
   copains: "Le point de rendez-vous est à la Cité du vin, juste derrière l'arrêt de tram.",
   noel: "N'oublie pas d'apporter ton cadeau (entre 5 et 10 €), que tu offriras à une autre participante.",
+  unan: "Dress code : FULL BLACK. Ta première boisson t'est offerte à ton arrivée.",
 };
 
 // Adresses exactes à afficher dans le rappel (quand le planning n'en donne pas assez)
 const ADRESSES = {
   define: 'Studio DEFINE, 9 Rue du Temple, 33000 Bordeaux',
   noel: 'Osmose, 14 Rue Ravez, 33000 Bordeaux',
+  unan: 'Maison Mère, 4 rue de la Maison Daurade, 33000 Bordeaux',
 };
 
 function buildMail(prenom, ev, month, qty, family) {
