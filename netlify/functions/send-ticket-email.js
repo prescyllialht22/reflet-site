@@ -38,12 +38,24 @@ exports.handler = async function (event) {
     const ticketPayload = `REFLET-BILLET | ${prenom || ''} | ${items.map(i => i.name).join(', ')} | Réf: ${reference}`;
     const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(ticketPayload)}`;
 
+    // Soirée des un an de REFLET : l'adresse n'est pas affichée sur le site, on la donne ici après la réservation
+    const hasAnniv = items.some(i => i.type === 'event' && String(i.id || '').startsWith('unan-'));
+    const annivHtml = hasAnniv ? `
+      <div style="background:#F3ECDF; border-radius:14px; padding:14px 16px; margin:18px 0; font-size:14px; line-height:1.6;">
+        <strong>Les un an de REFLET EVENTS</strong><br>
+        📅 Vendredi 22 janvier, à partir de 19h30<br>
+        📍 Maison Mère, 4 rue de la Maison Daurade, 33000 Bordeaux<br>
+        🖤 Dress code : FULL BLACK<br>
+        🥂 Ta première boisson t'est offerte à ton arrivée.
+      </div>` : '';
+
     const html = `
       <div style="font-family:Arial,sans-serif; color:#2A1F19; max-width:480px; margin:0 auto;">
         <h2 style="font-family:Georgia,serif; font-weight:normal;">Merci ${prenom || ''} !</h2>
         <p>Votre paiement de <strong>${amount.toFixed(2)} €</strong> a bien été confirmé.</p>
         <p><strong>Référence de commande :</strong> ${reference}</p>
         <ul style="padding-left:18px;">${itemsListHtml}</ul>
+        ${annivHtml}
         ${hasEvents ? `
           <p style="margin-top:24px;">Voici votre billet — présentez ce QR code à l'entrée de l'événement :</p>
           <img src="${qrUrl}" alt="QR code billet" style="display:block; margin:12px 0;">
