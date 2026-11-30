@@ -820,12 +820,9 @@
   .unan-fx{position:relative;}
   .unan-fx canvas{position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:3;}
   @keyframes unanKen{0%{transform:scale(1);} 100%{transform:scale(1.06);}}
-  @keyframes unanSweep{0%,55%{transform:translateX(-130%) skewX(-18deg); opacity:0;} 62%{opacity:1;} 100%{transform:translateX(230%) skewX(-18deg); opacity:0;}}
   @media(max-width:900px){
     .unan-fx{overflow:hidden;}
     .unan-fx img{transform-origin:40% 55%; animation:unanKen 14s ease-in-out infinite alternate;}
-    .unan-fx::after{content:''; position:absolute; top:-10%; left:0; width:42%; height:120%; z-index:2; pointer-events:none;
-      background:linear-gradient(100deg, rgba(255,226,200,0) 0%, rgba(255,232,210,0.16) 50%, rgba(255,226,200,0) 100%); animation:unanSweep 8s ease-in-out infinite;}
     /* section d'accueil : l'affiche en pleine largeur, comme une couverture */
     .unan-hero{padding:0; background:#0E0907; min-height:calc(100svh - 70px);}
     .unan-hero .wrap{display:block; padding:0; max-width:none;}
@@ -854,7 +851,7 @@
     .unan-popup-box > .unan-btn{width:calc(100% - 44px); margin:20px 22px 0; padding:17px 20px; font-size:15px;}
     .unan-popup-close{top:max(12px, env(safe-area-inset-top)); right:12px; z-index:6; background:rgba(14,9,7,0.55); color:#F6E3D3;}
   }
-  @media (prefers-reduced-motion: reduce){ .unan-fx img{animation:none;} .unan-fx::after{display:none;} }
+  @media (prefers-reduced-motion: reduce){ .unan-fx img{animation:none;} }
 
   /* TEXTE EN FUMÉE — apparition douce au fil du défilement */
   .smk{opacity:0; filter:blur(14px); transform:translateY(20px) scale(1.03); transition:opacity 1.8s cubic-bezier(.2,.6,.2,1), filter 1.8s cubic-bezier(.2,.6,.2,1), transform 1.8s cubic-bezier(.2,.6,.2,1); transition-delay:var(--d,0s);}
