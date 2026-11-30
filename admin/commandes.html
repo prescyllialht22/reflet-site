@@ -292,6 +292,7 @@
     define: { label: 'Pilates Reformer × DEFINE', max: 12 },
     mome: { label: 'Déjeuner REFLET × MOME', max: 12 },
     noel: { label: 'Le Noël de REFLET', max: 12 },
+    unan: { label: 'Les un an de REFLET EVENTS', max: 60 },
   };
 
   const LEGACY_FAMILY_MATCH = [
@@ -302,6 +303,7 @@
     { key: 'define', match: /define/i },
     { key: 'mome', match: /mome/i },
     { key: 'noel', match: /no[ëe]l/i },
+    { key: 'unan', match: /un an/i },
   ];
 
   function extractDay(label){
@@ -320,6 +322,7 @@
       const files = now >= new Date('2026-11-29T21:00:00+01:00').getTime() ? ['planning-decembre.json']
         : now >= new Date('2026-11-21T19:00:00+01:00').getTime() ? ['planning-fin-novembre.json', 'planning-decembre.json']
         : now >= new Date('2026-10-31T10:00:00+02:00').getTime() ? ['planning-novembre.json'] : ['planning.json'];
+      if (now >= new Date('2026-12-01T10:00:00+01:00').getTime()) files.push('planning-janvier.json');
       const plannings = await Promise.all(files.map(f => fetch('/data/' + f).then(r => r.json())));
       const planning = { month: plannings.map(d => d.month).join(' – '), events: [] };
       plannings.forEach(d => (d.events || []).forEach(ev => planning.events.push(Object.assign({ month_short: (d.month || '').slice(0, 3) + '.' }, ev))));
