@@ -788,7 +788,7 @@
   /* page de l'événement */
   .unan-overlay{background:rgba(10,6,5,0.78); align-items:flex-start; overflow-y:auto; padding:24px 14px;}
   .unan-box{position:relative; background:#17100D; color:#F1E4D8; border:1px solid rgba(230,191,166,0.3); border-radius:26px; max-width:980px; width:100%; margin:0 auto; padding:44px 40px 40px;}
-  .unan-close{position:absolute; top:14px; right:16px; background:none; border:none; color:#E6BFA6; font-size:30px; line-height:1; cursor:pointer; padding:6px 10px; z-index:2;}
+  .unan-close{position:fixed; top:14px; right:16px; background:rgba(14,9,7,0.7); border:1px solid rgba(230,191,166,0.35); border-radius:50%; width:42px; height:42px; color:#E6BFA6; font-size:26px; line-height:1; cursor:pointer; padding:0; z-index:20; display:flex; align-items:center; justify-content:center;}
   .unan-grid{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:44px; align-items:start;}
   .unan-poster{position:sticky; top:20px;}
   .unan-poster img, .unan-gallery img{display:block; width:100%; height:auto; border-radius:16px; border:1px solid rgba(230,191,166,0.3);}
@@ -1011,12 +1011,12 @@
       <span class="unan-eyebrow">REFLET — One year celebration</span>
       <h2>Les un an de<br>REFLET EVENTS</h2>
       <p class="unan-tagline">One night. One year. All in black.</p>
-      <p class="unan-mline">Vendredi 22 janvier · 19h30<br>Bordeaux centre · Full black</p>
+      <p class="unan-mline">Vendredi 22 janvier · 19h30<br>Maison Mère, Bordeaux · Full black</p>
       <ul class="unan-meta">
         <li><span>Date</span>Vendredi 22 janvier<br>à partir de 19h30</li>
-        <li><span>Lieu</span>Bordeaux centre<br>adresse communiquée après réservation</li>
+        <li><span>Lieu</span>Maison Mère<br>4 rue de la Maison Daurade, 33000 Bordeaux</li>
         <li><span>Dress code</span>Full black</li>
-        <li><span>Tarif</span>40 € · première boisson offerte</li>
+        <li><span>Tarif</span>40 € · boisson offerte (au choix)</li>
       </ul>
       <div class="unan-actions">
         <button type="button" class="unan-btn js-open-unan" id="unanHeroBtn">Réserver ma place — 40 €</button>
@@ -1420,15 +1420,15 @@
         <div class="unan-text">
           <p>Un an de rencontres, de moments partagés, de sourires et de belles énergies. Pour célébrer cette première année, REFLET vous donne rendez-vous pour une soirée imaginée comme une parenthèse à part.</p>
           <p>Le temps d'une soirée, retrouvons-nous dans un lieu entièrement privatisé, en plein cœur de Bordeaux, pour célébrer ce qui nous rassemble : les rencontres, le partage et le plaisir d'être ensemble.</p>
-          <p>Au programme : une ambiance festive et élégante, un dress code FULL BLACK, une boisson offerte à votre arrivée et quelques gourmandises à savourer tout au long de la soirée.</p>
+          <p>Au programme : une ambiance festive et élégante, un dress code FULL BLACK, une boisson offerte à votre arrivée (au choix) et une entrée type tapas à savourer tout au long de la soirée.</p>
           <p>Et parce qu'une célébration REFLET ne serait pas tout à fait la même sans quelques attentions, nous nous entourons de belles marques partenaires pour vous réserver de jolies surprises et vous gâter comme il se doit.</p>
           <p>Une soirée exclusivement féminine, pensée dans les moindres détails, à vivre ensemble.</p>
           <p>Les places sont volontairement limitées. L'accès se fait uniquement sur réservation.</p>
         </div>
         <h4>Ce qui est inclus</h4>
         <ul class="unan-incl">
-          <li>La première boisson offerte (au choix)</li>
-          <li>De quoi grignoter sur place</li>
+          <li>Une boisson offerte (au choix)</li>
+          <li>Entrée type tapas</li>
           <li>Un gift bag REFLET avec des cadeaux de nos marques partenaires</li>
         </ul>
         <h4>Pour qui ?</h4>
@@ -1436,12 +1436,12 @@
         <h4>Infos pratiques</h4>
         <ul class="unan-incl">
           <li>Date : vendredi 22 janvier, à partir de 19h30</li>
-          <li>Lieu : Bordeaux centre — adresse communiquée après réservation</li>
+          <li>Lieu : Maison Mère — 4 rue de la Maison Daurade, 33000 Bordeaux</li>
           <li>Dress code : Full Black</li>
           <li>Accès : sur réservation uniquement · 60 places</li>
         </ul>
         <div class="unan-buy">
-          <div class="unan-price">40 €<small>première boisson offerte</small></div>
+          <div class="unan-price">40 €<small>boisson offerte (au choix)</small></div>
           <label class="unan-check"><input type="checkbox" id="unanCheck"><span>Je confirme avoir déjà participé à un événement REFLET.</span></label>
           <p class="unan-err" id="unanErr">Coche la case pour pouvoir réserver ta place.</p>
           <button type="button" class="unan-btn" id="unanReserve">Réserver ma place — 40 €</button>
