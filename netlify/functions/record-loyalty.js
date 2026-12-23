@@ -1,5 +1,5 @@
 // Enregistre un événement payé dans l'historique fidélité de la cliente (par email),
-// et envoie un mail à l'équipe dès qu'elle atteint 5 ou 10 événements réellement effectués
+// et envoie un mail à l'équipe dès qu'elle atteint 5, 10, 15 ou 20 événements réellement effectués
 // (les événements remboursés restent dans l'historique mais ne comptent pas dans le total).
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const { getStore } = require('@netlify/blobs');
@@ -38,7 +38,7 @@ exports.handler = async function (event) {
         if (!ev.paymentIntentId) return false;
         try {
           const pi = await stripe.paymentIntents.retrieve(ev.paymentIntentId, { expand: ['latest_charge'] });
-          return !!(pi.latest_charge && pi.latest_charge.refunded);
+          return !!(pi.latest_charge && pi.latest_charge.amount_refunded > 0);
         } catch (e) {
           return false;
         }
@@ -47,8 +47,14 @@ exports.handler = async function (event) {
     const count = refundChecks.filter(refunded => !refunded).length;
     let notified = false;
 
-    if (count === 5 || count === 10) {
-      const reward = count === 5 ? 'un petit cadeau' : 'un événement offert';
+    const REWARDS = {
+      5: 'une pochette cadeau REFLET',
+      10: '1 événement offert au choix (dans les 2 prochains mois)',
+      15: "l'accès au planning et aux réservations en avance",
+      20: 'le Club VIP : goodies offerts, réservation prioritaire et événements exclusifs VIP',
+    };
+    if (REWARDS[count]) {
+      const reward = REWARDS[count];
       const resendKey = process.env.RESEND_API_KEY;
       if (resendKey) {
         await fetch('https://api.resend.com/emails', {
