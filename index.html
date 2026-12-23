@@ -15,7 +15,8 @@
   var T_DEBUT_DEC = new Date("2026-11-21T19:00:00+01:00").getTime();
   var T_FIN_NOV = new Date("2026-11-29T21:00:00+01:00").getTime();
   var urls;
-  if (now >= T_FIN_NOV) urls = ["/data/planning-decembre.json"];
+  if (now >= new Date("2026-12-23T00:00:00+01:00").getTime()) urls = ["/data/planning-janvier.json"];
+  else if (now >= T_FIN_NOV) urls = ["/data/planning-decembre.json"];
   else if (now >= T_DEBUT_DEC) urls = ["/data/planning-fin-novembre.json", "/data/planning-decembre.json"];
   else if (now >= new Date("2026-10-31T10:00:00+02:00").getTime()) urls = ["/data/planning-novembre.json"];
   else urls = ["/data/planning.json"];
@@ -387,7 +388,9 @@
 
   /* CARTE ÉVÉNEMENT ÉDITORIALE — simple, une seule photo, un seul CTA */
   .event-editorial-card{cursor:pointer;}
-  .event-editorial-photo{aspect-ratio:16/15; border-radius:14px; overflow:hidden; margin-bottom:16px;}
+  .event-editorial-photo{aspect-ratio:16/15; border-radius:14px; overflow:hidden; margin-bottom:16px; position:relative;}
+  .ev-video{position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; display:block; background:#33251C;}
+  @media (prefers-reduced-motion: reduce){ .ev-video{display:none;} }
   .event-editorial-photo img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease;}
   .event-editorial-card:hover .event-editorial-photo img{transform:scale(1.03);}
   .event-editorial-body h3{font-size:21px; margin:6px 0 8px;}
@@ -693,6 +696,22 @@
   .event-page-priceRow{display:flex; align-items:baseline; gap:8px;}
   .event-page-priceRow strong{font-family:'Playfair Display',serif; font-size:26px; color:var(--ink); font-weight:400;}
 
+  /* FIDÉLITÉ — 4 paliers */
+  .loyalty-intro{font-size:15px; color:var(--marron-soft); max-width:460px; margin:12px auto 0; line-height:1.6;}
+  .loyalty-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:34px 0 34px; text-align:center;}
+  .loyalty-step{background:var(--travertine); border-radius:22px; padding:28px 16px 24px; position:relative;}
+  .loyalty-step .num{font-family:'Playfair Display',serif; font-size:50px; line-height:1; color:var(--ink);}
+  .loyalty-step .lbl{font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; color:var(--bronze); margin:8px 0 16px;}
+  .loyalty-step h4{font-family:'Playfair Display',serif; font-weight:400; font-size:18px; line-height:1.25; margin:0 0 8px; color:var(--ink);}
+  .loyalty-step p{font-size:12.5px; color:var(--marron-soft); line-height:1.6; margin:0;}
+  .loyalty-step.vip{background:#2A1F19; box-shadow:0 14px 34px rgba(42,31,25,0.22);}
+  .loyalty-step.vip .num, .loyalty-step.vip h4{color:#F6E3D3;}
+  .loyalty-step.vip .lbl{color:#E6BFA6;}
+  .loyalty-step.vip p{color:rgba(246,227,211,0.78);}
+  .loyalty-vip-tag{position:absolute; top:-10px; left:50%; transform:translateX(-50%); background:#E6BFA6; color:#2A1F19; font-size:10px; letter-spacing:0.2em; font-weight:600; padding:4px 12px; border-radius:999px;}
+  @media(max-width:860px){ .loyalty-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;} .loyalty-step .num{font-size:42px;} }
+  @media(max-width:380px){ .loyalty-step{padding:24px 12px 20px;} }
+
   /* FIDÉLITÉ — paliers mis en avant, texte explicatif secondaire */
   .loyalty-tiers{display:flex; gap:16px; justify-content:center; margin:26px 0 18px;}
   .loyalty-tier{
@@ -950,7 +969,6 @@
       <a href="#evenements">Événements</a>
       <a href="#sorties">Sorties</a>
       <a href="#fidelite">Fidélité</a>
-      <a href="#boutique">Boutique</a>
     </div>
     <button type="button" id="cartOpenBtn" class="cart-btn" aria-label="Panier">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -971,9 +989,9 @@
   <a href="#" class="mobile-tab mobile-tab-center" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">
     <span class="mobile-tab-r">R</span>
   </a>
-  <a href="#boutique" class="mobile-tab" id="mobileTabBoutique">
+  <a href="#" class="mobile-tab" id="mobileTabBoutique">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
-    <span>Boutique</span>
+    <span>Panier</span>
     <span class="mobile-tab-badge" id="mobileTabBadge" style="display:none;">0</span>
   </a>
   <a href="#fidelite" class="mobile-tab">
@@ -1044,7 +1062,7 @@
   <div class="wrap">
     <div class="collabs-head reveal">
       <span class="eyebrow">Ce mois-ci</span>
-      <h3 class="serif">REFLET × Nos collaborations du mois</h3>
+      <h3 class="serif">Découvertes du mois…</h3>
     </div>
     <div class="collabs-grid">
       <div class="collab-card reveal js-open-collab" data-collab="define">
@@ -1278,68 +1296,39 @@
   </div>
 </section>
 
-<section id="boutique">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="eyebrow">New · Collection Capsule 1</span>
-        <h2>REFLET ça se vit, mais ça se porte aussi...</h2>
-      </div>
-      <p style="max-width:340px; font-size:14.5px; color:var(--marron-soft); margin:0;">Une petite collection pensée pour prolonger l'esprit Reflet au quotidien.</p>
-    </div>
-    <div class="shop-grid">
-      <div class="shop-card reveal js-open-product" data-product="tshirt">
-        <div class="arch shop-arch" data-label="Photo à venir" id="shopArch-tshirt"></div>
-        <div class="shop-body">
-          <span class="event-tag">Boutique</span>
-          <h3>Tee-shirt Reflet</h3>
-          <div class="shop-price">19,90 €</div>
-          <button type="button" class="btn-pill btn-dark js-open-product" data-product="tshirt">Voir le produit</button>
-        </div>
-      </div>
-      <div class="shop-card reveal js-open-product" data-product="totebag">
-        <div class="arch shop-arch" data-label="Photo à venir" id="shopArch-totebag"></div>
-        <div class="shop-body">
-          <span class="event-tag">Boutique</span>
-          <h3>Tote bag Reflet</h3>
-          <div class="shop-price">14,90 €</div>
-          <button type="button" class="btn-pill btn-dark js-open-product" data-product="totebag">Voir le produit</button>
-        </div>
-      </div>
-      <div class="shop-card reveal js-open-product" data-product="bandeau">
-        <div class="arch shop-arch" data-label="Photo à venir" id="shopArch-bandeau"></div>
-        <div class="shop-body">
-          <span class="event-tag">Boutique</span>
-          <h3>Bandeau Reflet</h3>
-          <div class="shop-price">8,90 €</div>
-          <button type="button" class="btn-pill btn-dark js-open-product" data-product="bandeau">Voir le produit</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="fidelite" style="background:var(--card);">
-  <div class="wrap" style="max-width:640px; text-align:center;">
+  <div class="wrap" style="max-width:940px; text-align:center;">
     <span class="eyebrow">Programme fidélité</span>
     <h2>La fidélité chez Reflet</h2>
+    <p class="loyalty-intro">Plus tu viens, plus tu profites. 4 paliers à débloquer au fil de tes événements.</p>
 
-    <div class="loyalty-tiers">
-      <div class="loyalty-tier">
-        <strong>5</strong>
-        <span>événements réservés<br>→ un petit cadeau</span>
+    <div class="loyalty-grid reveal">
+      <div class="loyalty-step">
+        <div class="num">5</div><div class="lbl">événements</div>
+        <h4>Pochette cadeau</h4>
+        <p>Une pochette cadeau REFLET t'est offerte.</p>
       </div>
-      <div class="loyalty-tier">
-        <strong>10</strong>
-        <span>événements réservés<br>→ un événement offert</span>
+      <div class="loyalty-step">
+        <div class="num">10</div><div class="lbl">événements</div>
+        <h4>Un événement offert</h4>
+        <p>1 événement offert, au choix, dans les 2 mois qui suivent.</p>
+      </div>
+      <div class="loyalty-step">
+        <div class="num">15</div><div class="lbl">événements</div>
+        <h4>En avant-première</h4>
+        <p>Accès au planning et aux réservations en avance.</p>
+      </div>
+      <div class="loyalty-step vip">
+        <span class="loyalty-vip-tag">VIP</span>
+        <div class="num">20</div><div class="lbl">événements</div>
+        <h4>Club VIP</h4>
+        <p>Goodies offerts, réservation prioritaire sur les événements et événements exclusifs VIP.</p>
       </div>
     </div>
-
-    <p class="loyalty-fine-print">Seuls les événements payants avec réservation (Pilates, Danse...) comptent pour votre fidélité — les sorties comme le Run, les pique-niques ou les brunchs ne sont pas comptabilisées.</p>
 
     <a href="#" id="loyaltyOpenBtn" class="btn-pill btn-dark">Se connecter</a>
 
-    <div id="loyaltyDashboard" style="display:none; text-align:left; margin-top:36px; padding-top:28px; border-top:1px solid var(--line);">
+    <div id="loyaltyDashboard" style="display:none; text-align:left; max-width:640px; margin:36px auto 0; padding-top:28px; border-top:1px solid var(--line);">
       <p style="font-size:14px; color:var(--marron-soft); margin:0 0 6px;">Connectée en tant que <strong id="loyaltyEmail" style="color:var(--ink);"></strong></p>
       <p style="font-size:15px; margin:0 0 18px;"><strong id="loyaltyCount" style="font-family:'Playfair Display',serif; font-size:22px; color:var(--ink);"></strong> événement(s) payé(s)</p>
       <div id="loyaltyEventsList"></div>
@@ -1360,8 +1349,7 @@
         <a href="#evenements">Événements</a><br>
         <a href="#sorties">Sorties</a><br>
         <a href="#equipe">L'équipe</a><br>
-        <a href="#fidelite">Fidélité</a><br>
-        <a href="#boutique">Boutique</a>
+        <a href="#fidelite">Fidélité</a>
       </div>
       <div>
         <h4>Suivre</h4>
@@ -1496,7 +1484,7 @@
       <p><strong style="color:var(--ink);">Données collectées</strong><br>
       Lors d'une réservation ou d'une inscription, nous collectons : prénom, nom, numéro de téléphone, adresse mail et pseudo Instagram.</p>
       <p><strong style="color:var(--ink);">Utilisation</strong><br>
-      Ces informations servent uniquement à confirmer votre place à un événement, vous contacter si besoin, et vous tenir informée des prochaines actualités Reflet (boutique, fidélité). Elles ne sont jamais revendues à des tiers.</p>
+      Ces informations servent uniquement à confirmer votre place à un événement, vous contacter si besoin, et vous tenir informée des prochaines actualités Reflet (fidélité). Elles ne sont jamais revendues à des tiers.</p>
       <p><strong style="color:var(--ink);">Conservation</strong><br>
       Vos données sont conservées le temps nécessaire à la gestion de nos événements, puis supprimées.</p>
       <p><strong style="color:var(--ink);">Vos droits</strong><br>
@@ -1798,8 +1786,10 @@
     renderCart();
   }
 
+  function euro(n){ n = Math.round(n * 100) / 100; return (Math.round(n * 100) % 100 === 0 ? String(Math.round(n)) : n.toFixed(2).replace('.', ',')) + ' €'; }
+
   function cartTotal(){
-    return cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+    return Math.round(cart.reduce((sum, i) => sum + i.price * i.qty, 0) * 100) / 100;
   }
 
   function renderCart(){
@@ -1838,7 +1828,7 @@
       <div class="cart-item">
         <div>
           <div class="cart-item-name">${i.name}</div>
-          <div class="cart-item-price">${i.price} € × ${i.qty}</div>
+          <div class="cart-item-price">${euro(i.price)} × ${i.qty}</div>
         </div>
         <div class="cart-item-qty">
           <button type="button" class="cart-qty-btn" data-action="dec" data-id="${i.id}">−</button>
@@ -1849,7 +1839,7 @@
       </div>
     `).join('');
 
-    document.getElementById('cartSubtotal').textContent = cartTotal() + ' €';
+    document.getElementById('cartSubtotal').textContent = euro(cartTotal());
 
     itemsEl.querySelectorAll('button[data-action]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1866,9 +1856,7 @@
 
   const mobileTabBoutique = document.getElementById('mobileTabBoutique');
   if(mobileTabBoutique){
-    mobileTabBoutique.addEventListener('click', (e) => {
-      if(cart.length > 0){ e.preventDefault(); openCart(); }
-    });
+    mobileTabBoutique.addEventListener('click', (e) => { e.preventDefault(); openCart(); });
   }
   document.getElementById('cartOpenBtn').addEventListener('click', openCart);
   document.getElementById('cartModalClose').addEventListener('click', () => cartModal.classList.remove('show'));
@@ -1977,30 +1965,31 @@
       tag: 'Pilates', title: "Pilates'expérience", price: 20,
       teaser: "Une parenthèse tout en douceur, entre respiration et mouvement, au cœur de Bordeaux.",
       coach: 'Si-Ann', level: 'Tous niveaux', city: '92 rue Ducau, Bordeaux',
-      desc: "Une séance de 40 minutes de Pilates sur tapis, pensée pour reconnecter le corps et l'esprit dans un cadre doux et bienveillant. Un moment pour ralentir, respirer et retrouver son équilibre, avant de prolonger l'expérience autour de gaufres et de thé glacé.",
-      inclus: ["Tapis et matériel fournis", "Gaufres et thé glacé offerts après la séance", "En été, l'horaire peut être avancé d'une demi-heure"],
+      desc: "Une séance de 40 minutes de Pilates sur tapis, pensée pour reconnecter le corps et l'esprit dans un cadre doux et bienveillant. Un moment pour ralentir, respirer et retrouver son équilibre. La séance se prolonge autour de gourmandises et de rafraîchissement.",
+      inclus: ["Tapis et matériel fournis", "La séance se prolonge autour de gourmandises et de rafraîchissement"],
       testimonials: allTestimonials
     },
     danse: {
       tag: 'Danse', title: 'Danse by REFLET', price: 27,
       teaser: "Une parenthèse dansée, ouverte à toutes, pour se dépenser, lâcher prise et partager un joli moment, quel que soit votre niveau.",
       coach: 'Charlotte', level: 'Tous niveaux', city: '6 rue Ramonet, Bordeaux',
-      desc: "Une heure de danse (hip-hop, commercial, afro, pop...) dans une atmosphère libre et bienveillante. La séance se prolonge autour de gaufres et de thé glacé, pour laisser place aux échanges et prolonger cette parenthèse hors du quotidien.",
-      inclus: ["Chaussures de salle propres et différentes de celles avec lesquelles vous arrivez OU chaussettes propres", "Gaufres et thé glacé offerts après la séance"],
+      desc: "Une heure de danse (hip-hop, commercial, afro, pop...) dans une atmosphère libre et bienveillante. La séance se prolonge autour de gourmandises et de rafraîchissement, pour laisser place aux échanges et prolonger cette parenthèse hors du quotidien.",
+      inclus: ["Chaussures de salle propres et différentes de celles avec lesquelles vous arrivez OU chaussettes propres", "La séance se prolonge autour de gourmandises et de rafraîchissement"],
       testimonials: allTestimonials
     },
     run: {
-      tag: 'Run', title: 'Run Reflet', price: 0,
+      tag: 'Run', title: 'Run Reflet', price: 4.9,
       teaser: "Une parenthèse en mouvement, pensée pour courir ensemble, à son rythme, sans pression ni recherche de performance.",
       coach: null, level: 'Tous niveaux', city: 'Bordeaux',
       desc: "Des runs de 3 à 4 km maximum, accessibles à toutes, où chacune avance à son rythme. Ici, pas de chrono ni d'allure imposée : simplement le plaisir de courir ensemble et de partager un moment en plein air.",
-      descExtra: "Selon les rendez-vous, le run peut se prolonger autour d'une collaboration et de quelques douceurs à partager, pour faire durer le moment bien après les dernières foulées. Le lieu de rendez-vous et le départ sont indiqués sur Instagram la semaine avant l'événement, et tout supplément d'infos dans le CANAL en bio du compte.",
+      descExtra: "Le run se prolonge généralement dans un café. L'occasion de découvrir de nouvelles adresses bordelaises ainsi que de finir cet événement sur une touche gourmande. Les informations sur le run seront relayées sur notre canal Instagram : le lien est disponible directement sur notre compte @reflet.events",
       inclus: ["Musique en groupe", "Chaussures de sport adaptées à la course à pied"],
       testimonials: allTestimonials
     }
   };
 
   // Places limitées — Pilates 10, Danse 15, DEFINE (Reformer) 11 ; le reste est illimité
+  const fmtPrice = (n) => (Math.round(n * 100) % 100 === 0 ? String(Math.round(n)) : n.toFixed(2).replace('.', ',')) + ' €';
   const CAPACITY_LIMITS = { pilates: 10, danse: 15, define: 12, mome: 12, copains: 35, puppypilates: 15, raclette: 19, noel: 12 };
   let eventCapacityData = null;
   async function loadEventCapacity(){
@@ -2038,7 +2027,7 @@
       const dates = datesForTag(planning, eventPageData[id].tag);
       const metaEl = document.getElementById('eventMeta-' + id);
       const priceEl = document.getElementById('eventPrice-' + id);
-      if(priceEl) priceEl.textContent = eventPageData[id].price > 0 ? eventPageData[id].price + ' €' : 'Gratuit';
+      if(priceEl){ const dp = dates.length === 1 && dates[0].price ? parseFloat(dates[0].price) : eventPageData[id].price; priceEl.textContent = dp > 0 ? fmtPrice(dp) : 'Gratuit'; }
       if(metaEl){
         if(dates.length === 1){
           metaEl.textContent = dates[0].day + ' ' + (dates[0].month_short || '') + ' · ' + dates[0].time;
@@ -2054,22 +2043,24 @@
   let currentEventId = null;
   let currentEventDate = null;
 
+  function runGroup(d){ return ((d && d.title) || '').toLowerCase().includes('copains') ? 'copains' : 'run'; }
+
   function updateReserveButtonForDate(reserveBtn, eventDate){
-    const isCollab = eventDate && (eventDate.title || '').toLowerCase().includes('copains');
     const note = document.getElementById('eventDateNote');
-    if(isCollab){
-      const remaining = remainingFor('copains', `copains-${eventDate.day}`);
+    if(currentEventId === 'run' && eventDate){
+      const rg = runGroup(eventDate);
+      const remaining = remainingFor(rg, `${rg}-${eventDate.day}`);
       if(remaining !== null && remaining <= 0){
         reserveBtn.textContent = 'Complet';
         reserveBtn.disabled = true;
       } else {
-        reserveBtn.textContent = 'Ajouter au panier — 4 €';
+        reserveBtn.textContent = 'Ajouter au panier — 4,90 €';
         reserveBtn.disabled = false;
       }
       if(note) note.style.display = 'none';
     } else {
       reserveBtn.disabled = false;
-      reserveBtn.textContent = (currentEventId === 'run') ? 'Voir sur Instagram' : 'Réserver ma place';
+      reserveBtn.textContent = (currentEventId === 'run') ? 'Ajouter au panier — 4,90 €' : 'Réserver ma place';
       if(note) note.style.display = 'none';
     }
   }
@@ -2085,12 +2076,14 @@
     document.getElementById('eventPageTeaser').textContent = data.teaser;
     document.getElementById('eventPageDesc').textContent = data.desc;
     document.getElementById('eventPageDescExtra').textContent = data.descExtra || '';
-    document.getElementById('eventPagePrice').textContent = data.price > 0 ? data.price + ' €' : 'Gratuit';
+    document.getElementById('eventPagePrice').textContent = data.price > 0 ? fmtPrice(data.price) : 'Gratuit';
 
     // Photo — on réutilise celle déjà affichée sur la carte
     const cardImg = document.querySelector(`.js-open-event[data-event="${id}"] .event-editorial-photo img`);
     const photoEl = document.getElementById('eventPagePhoto');
     photoEl.innerHTML = cardImg ? `<img src="${cardImg.src}" alt="${data.title}" style="width:100%; height:100%; object-fit:cover;">` : '';
+    const cardVid = document.querySelector(`.js-open-event[data-event="${id}"] .ev-video`);
+    if(cardVid && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){ photoEl.style.position = 'relative'; photoEl.insertAdjacentHTML('beforeend', `<video src="${cardVid.getAttribute('src')}" autoplay muted loop playsinline style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover;"></video>`); }
 
     // Mini-galerie de photos supplémentaires (facultative, cliquables pour zoomer)
     const extraPhotosEl = document.getElementById('eventPageExtraPhotos');
@@ -2126,20 +2119,20 @@
     function iconsHtml(dateLabel, timeLabel){
       return `
         <div>📅 ${dateLabel}</div>
-        <div>🕐 ${timeLabel}</div>
+        <div>🕐 ${data.tag === 'Run' ? 'MATIN &amp; SOIR' : timeLabel}</div>
         <div>📍 ${data.city}</div>
         ${data.coach ? `<div>👩 ${data.coach}</div>` : ''}
         <div>♡ ${data.level}</div>
       `;
     }
 
+    if(dates.length === 1 && dates[0].price){ document.getElementById('eventPagePrice').textContent = fmtPrice(parseFloat(dates[0].price)); }
     if(dates.length === 1){
       currentEventDate = dates[0];
       iconsEl.innerHTML = iconsHtml(dates[0].day + ' ' + (dates[0].month_short || ''), dates[0].time);
       dateBlock.innerHTML = '';
-      const isSingleCollab = (dates[0].title || '').toLowerCase().includes('copains');
-      const singleGroup = isSingleCollab ? 'copains' : id;
-      const singleKey = isSingleCollab ? `copains-${dates[0].day}` : `${id}-${dates[0].day}`;
+      const singleGroup = id === 'run' ? runGroup(dates[0]) : id;
+      const singleKey = `${singleGroup}-${dates[0].day}`;
       const remaining = remainingFor(singleGroup, singleKey);
       if(remaining !== null && remaining <= 0){
         reserveBtn.disabled = true;
@@ -2153,18 +2146,17 @@
       iconsEl.innerHTML = iconsHtml('Plusieurs dates', 'Voir ci-dessous');
       dateBlock.innerHTML = '<div style="font-size:12px; color:var(--bronze); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">Choisissez votre date</div>' +
         dates.map((d, i) => {
-          const isCollab = (d.title || '').toLowerCase().includes('copains');
-          const dateGroup = isCollab ? 'copains' : id;
-          const dateKey = isCollab ? `copains-${d.day}` : `${id}-${d.day}`;
+          const dateGroup = id === 'run' ? runGroup(d) : id;
+          const dateKey = `${dateGroup}-${d.day}`;
           const remaining = remainingFor(dateGroup, dateKey);
           const isFull = remaining !== null && remaining <= 0;
           return `
           <label class="event-date-option ${isFull ? 'event-date-option-full' : ''}" data-index="${i}">
             <span style="display:flex; align-items:center; gap:10px;">
               <input type="radio" name="eventDate" value="${i}" ${isFull ? 'disabled' : ''}>
-              <span>${d.day} ${d.month_short || ''} · ${data.tag === 'Run' ? (isCollab ? 'Run × Copains' : 'Run classique') : d.time}</span>
+              <span>${d.day} ${d.month_short || ''} · ${data.tag === 'Run' ? (d.title || 'Run') : d.time}</span>
             </span>
-            ${isFull ? '<span class="event-date-badge event-date-badge-full">Complet</span>' : ((data.tag === 'Run' && isCollab) ? '<span class="event-date-badge">Collab</span>' : '')}
+            ${isFull ? '<span class="event-date-badge event-date-badge-full">Complet</span>' : (data.tag === 'Run' ? '<span class="event-date-badge">Découvertes du mois…</span>' : '')}
           </label>
         `;
         }).join('') +
@@ -2201,21 +2193,19 @@
     const data = eventPageData[currentEventId];
     if(!data) return;
 
-    const isCollabDate = currentEventDate && (currentEventDate.title || '').toLowerCase().includes('copains');
-    if(isCollabDate){
-      const remaining = remainingFor('copains', `copains-${currentEventDate.day}`);
+    if(currentEventId === 'run'){
+      if(!currentEventDate){
+        alert('Merci de choisir une date avant de réserver.');
+        return;
+      }
+      const rg = runGroup(currentEventDate);
+      const remaining = remainingFor(rg, `${rg}-${currentEventDate.day}`);
       if(remaining !== null && remaining <= 0){
         alert('Cette date est complète.');
         return;
       }
-      addToCart(`copains-${currentEventDate.day}`, `Run × Copains — ${currentEventDate.day} ${currentEventDate.month_short || ''}`, 4, 'event');
+      addToCart(`${rg}-${currentEventDate.day}`, `${currentEventDate.title || 'Run'} — ${currentEventDate.day} ${currentEventDate.month_short || ''}`, 4.9, 'event');
       document.getElementById('eventPageModal').classList.remove('show');
-      return;
-    }
-
-    if(data.price === 0){
-      // Run Reflet classique — redirection vers l'Instagram Reflet (pour liker le message du CANAL)
-      window.open('https://instagram.com/reflet.events', '_blank', 'noopener');
       return;
     }
 
@@ -2226,7 +2216,8 @@
     }
 
     const label = currentEventDate ? `${data.title} — ${currentEventDate.day} ${currentEventDate.month_short || ''}` : data.title;
-    addToCart(currentEventId + (currentEventDate ? '-' + currentEventDate.day : ''), label, data.price, 'event');
+    const unitPrice = (currentEventDate && currentEventDate.price) ? parseFloat(currentEventDate.price) : data.price;
+    addToCart(currentEventId + (currentEventDate ? '-' + currentEventDate.day : ''), label, unitPrice, 'event');
     document.getElementById('eventPageModal').classList.remove('show');
   });
 
@@ -2524,8 +2515,8 @@
 
   function updateCheckoutTotalDisplay(){
     const total = cartTotal() + currentDeliveryFee();
-    document.getElementById('checkoutTotal').textContent = total.toFixed(2).replace(/\.00$/,'') + ' €';
-    document.getElementById('checkoutSubmitAmount').textContent = total.toFixed(2).replace(/\.00$/,'') + ' €';
+    document.getElementById('checkoutTotal').textContent = euro(total);
+    document.getElementById('checkoutSubmitAmount').textContent = euro(total);
   }
 
   async function renderDeliveryOptions(){
@@ -2626,7 +2617,7 @@
     checkoutSubmitBtn.textContent = 'Paiement en cours...';
     const formData = new FormData(checkoutForm);
     const deliveryFee = currentDeliveryFee();
-    const totalAmount = cartTotal() + deliveryFee;
+    const totalAmount = Math.round((cartTotal() + deliveryFee) * 100) / 100;
     let paymentResult = null;
 
     // ÉTAPE 1 — Paiement Stripe uniquement. C'est la SEULE étape où on peut légitimement
@@ -2642,7 +2633,7 @@
       if(!res.ok){
         document.getElementById('card-errors').textContent = data.error || "Une erreur est survenue, réessayez.";
         checkoutSubmitBtn.disabled = false;
-        checkoutSubmitBtn.textContent = 'Payer ' + (cartTotal() + deliveryFee) + ' €';
+        checkoutSubmitBtn.textContent = 'Payer ' + euro(cartTotal() + deliveryFee);
         return;
       }
 
@@ -2658,13 +2649,13 @@
       if(paymentResult.error){
         document.getElementById('card-errors').textContent = paymentResult.error.message;
         checkoutSubmitBtn.disabled = false;
-        checkoutSubmitBtn.textContent = 'Payer ' + (cartTotal() + deliveryFee) + ' €';
+        checkoutSubmitBtn.textContent = 'Payer ' + euro(cartTotal() + deliveryFee);
         return;
       }
     } catch(err){
       document.getElementById('card-errors').textContent = "Une erreur est survenue, réessayez.";
       checkoutSubmitBtn.disabled = false;
-      checkoutSubmitBtn.textContent = 'Payer ' + cartTotal() + ' €';
+      checkoutSubmitBtn.textContent = 'Payer ' + euro(cartTotal());
       return;
     }
 
@@ -3110,6 +3101,7 @@
   planningListEl.addEventListener('click', (e) => {
     const item = e.target.closest('.planning-item');
     if(!item) return;
+    if(item.dataset.page === 'unan'){ const ub = document.getElementById('unanHeroBtn'); if(ub) ub.click(); return; }
     if(item.dataset.page === 'sorties'){ const t = document.getElementById('sorties'); if(t) t.scrollIntoView({behavior:'smooth', block:'start'}); return; }
     if(item.dataset.page && collabPageData[item.dataset.page]){ openCollabPage(item.dataset.page); return; }
     document.getElementById('planningModalTitle').textContent = item.dataset.title;
@@ -3118,7 +3110,7 @@
     document.getElementById('planningModalDesc').textContent = item.dataset.desc;
     if(item.dataset.price){
       planningModalBillettoLink.style.display = 'block';
-      planningModalBillettoLink.textContent = 'Ajouter au panier — ' + item.dataset.price + ' €';
+      planningModalBillettoLink.textContent = 'Ajouter au panier — ' + String(item.dataset.price).replace('.', ',') + ' €';
       planningModalBillettoLink.dataset.mode = 'cart';
       planningModalBillettoLink.dataset.event = item.dataset.date ? `${item.dataset.title} — ${item.dataset.date}` : item.dataset.title;
       planningModalBillettoLink.dataset.price = item.dataset.price;
