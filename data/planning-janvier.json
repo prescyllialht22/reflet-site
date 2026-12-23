@@ -2,16 +2,86 @@
   "month": "Janvier",
   "events": [
     {
+      "day": "03",
+      "month_short": "Janv.",
+      "title": "Run × Ley",
+      "tag": "Run",
+      "summary": "Infos sur Instagram @reflet.events",
+      "time": "MATIN & SOIR - Dimanche",
+      "description": "Session de Run, 3-4 km sans allure imposée, seulement un sourire ! Musique et bonne ambiance toujours au rendez-vous ! \nLe run se prolonge généralement dans un café, l'occasion de découvrir de nouvelles adresses bordelaises et de finir sur une touche gourmande ♡ Les infos du run sont relayées sur notre canal Instagram @reflet.events.",
+      "special": false,
+      "price": "4.90",
+      "capacity_key": "run-03"
+    },
+    {
+      "day": "10",
+      "month_short": "Janv.",
+      "title": "Pilates & Brunch",
+      "tag": "Pilates",
+      "summary": "9H00 - 92 Rue Ducau - place limitée",
+      "time": "9H00 - Dimanche",
+      "description": "40 minutes de pilates sur tapis, matériel fourni, tous niveaux. La séance se prolonge autour de gourmandises et de rafraîchissement ♡",
+      "special": false,
+      "price": "25"
+    },
+    {
+      "day": "16",
+      "month_short": "Janv.",
+      "title": "Danse",
+      "tag": "Danse",
+      "summary": "18H30 - 6 Rue Ramonet",
+      "time": "18H30 - Samedi",
+      "description": "Une parenthèse dansée, ouverte à toutes, pour se dépenser, lâcher prise et partager un joli moment, quel que soit le niveau. \nLa séance se prolonge autour de gourmandises et de rafraîchissement ♡",
+      "special": false,
+      "price": "27"
+    },
+    {
+      "day": "17",
+      "month_short": "Janv.",
+      "title": "Run × Mellow",
+      "tag": "Run",
+      "summary": "Infos sur Instagram @reflet.events",
+      "time": "MATIN & SOIR - Dimanche",
+      "description": "Session de Run, 3-4 km sans allure imposée, seulement un sourire ! Musique et bonne ambiance toujours au rendez-vous ! \nLe run se prolonge généralement dans un café, l'occasion de découvrir de nouvelles adresses bordelaises et de finir sur une touche gourmande ♡ Les infos du run sont relayées sur notre canal Instagram @reflet.events.",
+      "special": false,
+      "price": "4.90",
+      "capacity_key": "run-17"
+    },
+    {
       "day": "22",
       "month_short": "Janv.",
       "title": "Les un an de REFLET EVENTS",
       "tag": "Soirée",
       "summary": "19H30 - Maison Mère, 4 rue de la Maison Daurade",
       "time": "19H30 - Vendredi",
-      "description": "",
+      "description": "One night. One year. All in black. Une soirée exclusivement féminine, réservée aux femmes ayant déjà participé à un événement REFLET. Dress code : Full Black.",
       "special": true,
       "price": "40",
-      "capacity_key": "unan-22"
+      "capacity_key": "unan-22",
+      "page": "unan"
+    },
+    {
+      "day": "27",
+      "month_short": "Janv.",
+      "title": "Run × Cream",
+      "tag": "Run",
+      "summary": "Infos sur Instagram @reflet.events",
+      "time": "MATIN & SOIR - Mercredi",
+      "description": "Session de Run, 3-4 km sans allure imposée, seulement un sourire ! Musique et bonne ambiance toujours au rendez-vous ! \nLe run se prolonge généralement dans un café, l'occasion de découvrir de nouvelles adresses bordelaises et de finir sur une touche gourmande ♡ Les infos du run sont relayées sur notre canal Instagram @reflet.events.",
+      "special": false,
+      "price": "4.90",
+      "capacity_key": "run-27"
+    },
+    {
+      "day": "30",
+      "month_short": "Janv.",
+      "title": "Danse",
+      "tag": "Danse",
+      "summary": "18H30 - 6 Rue Ramonet",
+      "time": "18H30 - Samedi",
+      "description": "Une parenthèse dansée, ouverte à toutes, pour se dépenser, lâcher prise et partager un joli moment, quel que soit le niveau. \nLa séance se prolonge autour de gourmandises et de rafraîchissement ♡",
+      "special": false,
+      "price": "27"
     }
   ]
 }
