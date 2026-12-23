@@ -365,9 +365,11 @@
   .collabs-section{padding:56px 0;}
   .collabs-head{text-align:center; margin-bottom:32px;}
   .collabs-head h3{font-size:20px; font-weight:400; margin:6px 0 0; color:var(--marron-soft);}
-  .collabs-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; max-width:760px; margin:0 auto;}
+  .collabs-grid{display:flex; flex-wrap:wrap; justify-content:center; gap:26px 18px; max-width:760px; margin:0 auto;}
+  .collabs-grid .collab-card{flex:0 0 calc((100% - 36px)/3);}
   @media(max-width:640px){
-    .collabs-grid{gap:8px; max-width:340px;}
+    .collabs-grid{gap:20px 8px; max-width:340px;}
+    .collabs-grid .collab-card{flex:0 0 calc((100% - 16px)/3);}
     .collab-photo{max-width:70px;}
     .collab-x{font-size:10px;}
     .collab-body p{font-size:10.5px;}
@@ -1065,6 +1067,27 @@
       <h3 class="serif">Découvertes du mois…</h3>
     </div>
     <div class="collabs-grid">
+      <div class="collab-card reveal">
+        <div class="arch collab-photo collab-photo-logo"><img src="images/logo-ley.png" alt="REFLET × LEY COFFEE" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;"></div>
+        <div class="collab-body">
+          <span class="collab-x">REFLET × LEY COFFEE</span>
+          <p>Coffee shop</p>
+        </div>
+      </div>
+      <div class="collab-card reveal">
+        <div class="arch collab-photo collab-photo-logo"><img src="images/logo-mellow.png" alt="REFLET × MELLOW" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;"></div>
+        <div class="collab-body">
+          <span class="collab-x">REFLET × MELLOW</span>
+          <p>Café / cookies</p>
+        </div>
+      </div>
+      <div class="collab-card reveal">
+        <div class="arch collab-photo collab-photo-logo"><img src="images/logo-cream.png" alt="REFLET × CREAM" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;"></div>
+        <div class="collab-body">
+          <span class="collab-x">REFLET × CREAM</span>
+          <p>Sandwich glacé</p>
+        </div>
+      </div>
       <div class="collab-card reveal js-open-collab" data-collab="define">
         <div class="arch collab-photo collab-photo-logo"><img src="images/img-03.jpg" alt="REFLET × DEFINE" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;;"></div>
         <div class="collab-body">
@@ -2027,7 +2050,7 @@
       const dates = datesForTag(planning, eventPageData[id].tag);
       const metaEl = document.getElementById('eventMeta-' + id);
       const priceEl = document.getElementById('eventPrice-' + id);
-      if(priceEl){ const dp = dates.length === 1 && dates[0].price ? parseFloat(dates[0].price) : eventPageData[id].price; priceEl.textContent = dp > 0 ? fmtPrice(dp) : 'Gratuit'; }
+      if(priceEl) priceEl.textContent = eventPageData[id].price > 0 ? fmtPrice(eventPageData[id].price) : 'Gratuit';
       if(metaEl){
         if(dates.length === 1){
           metaEl.textContent = dates[0].day + ' ' + (dates[0].month_short || '') + ' · ' + dates[0].time;
@@ -2042,6 +2065,7 @@
 
   let currentEventId = null;
   let currentEventDate = null;
+  let needPick = false;
 
   function runGroup(d){ return ((d && d.title) || '').toLowerCase().includes('copains') ? 'copains' : 'run'; }
 
@@ -2126,8 +2150,9 @@
       `;
     }
 
-    if(dates.length === 1 && dates[0].price){ document.getElementById('eventPagePrice').textContent = fmtPrice(parseFloat(dates[0].price)); }
-    if(dates.length === 1){
+    const priceDiffers = d => d.price && Math.abs(parseFloat(d.price) - data.price) > 0.001;
+    needPick = dates.length > 1 || (dates.length === 1 && priceDiffers(dates[0]));
+    if(dates.length === 1 && !needPick){
       currentEventDate = dates[0];
       iconsEl.innerHTML = iconsHtml(dates[0].day + ' ' + (dates[0].month_short || ''), dates[0].time);
       dateBlock.innerHTML = '';
@@ -2141,9 +2166,9 @@
         reserveBtn.disabled = false;
         updateReserveButtonForDate(reserveBtn, currentEventDate);
       }
-    } else if(dates.length > 1){
+    } else if(dates.length >= 1){
       reserveBtn.disabled = false;
-      iconsEl.innerHTML = iconsHtml('Plusieurs dates', 'Voir ci-dessous');
+      iconsEl.innerHTML = dates.length > 1 ? iconsHtml('Plusieurs dates', 'Voir ci-dessous') : iconsHtml(dates[0].day + ' ' + (dates[0].month_short || ''), dates[0].time);
       dateBlock.innerHTML = '<div style="font-size:12px; color:var(--bronze); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">Choisissez votre date</div>' +
         dates.map((d, i) => {
           const dateGroup = id === 'run' ? runGroup(d) : id;
@@ -2154,7 +2179,7 @@
           <label class="event-date-option ${isFull ? 'event-date-option-full' : ''}" data-index="${i}">
             <span style="display:flex; align-items:center; gap:10px;">
               <input type="radio" name="eventDate" value="${i}" ${isFull ? 'disabled' : ''}>
-              <span>${d.day} ${d.month_short || ''} · ${data.tag === 'Run' ? (d.title || 'Run') : d.time}</span>
+              <span>${d.day} ${d.month_short || ''} · ${data.tag === 'Run' ? (d.title || 'Run') : (priceDiffers(d) ? (d.title || d.time) + ' · ' + fmtPrice(parseFloat(d.price)) : d.time)}</span>
             </span>
             ${isFull ? '<span class="event-date-badge event-date-badge-full">Complet</span>' : (data.tag === 'Run' ? '<span class="event-date-badge">Découvertes du mois…</span>' : '')}
           </label>
@@ -2164,6 +2189,8 @@
       dateBlock.querySelectorAll('input[name="eventDate"]').forEach(radio => {
         radio.addEventListener('change', () => {
           currentEventDate = dates[parseInt(radio.value)];
+          document.getElementById('eventPagePrice').textContent = fmtPrice(currentEventDate.price ? parseFloat(currentEventDate.price) : data.price);
+          document.getElementById('eventPageDesc').textContent = (priceDiffers(currentEventDate) && currentEventDate.description) ? currentEventDate.description : data.desc;
           dateBlock.querySelectorAll('.event-date-option').forEach(el => el.classList.remove('active'));
           radio.closest('.event-date-option').classList.add('active');
           updateReserveButtonForDate(reserveBtn, currentEventDate);
@@ -2209,13 +2236,13 @@
       return;
     }
 
-    const dates = eventPlanningData ? datesForTag(eventPlanningData, data.tag) : [];
-    if(dates.length > 1 && !currentEventDate){
+    if(needPick && !currentEventDate){
       alert('Merci de choisir une date avant de réserver.');
       return;
     }
 
-    const label = currentEventDate ? `${data.title} — ${currentEventDate.day} ${currentEventDate.month_short || ''}` : data.title;
+    const cartTitle = (currentEventDate && currentEventDate.price && Math.abs(parseFloat(currentEventDate.price) - data.price) > 0.001 && currentEventDate.title) ? currentEventDate.title : data.title;
+    const label = currentEventDate ? `${cartTitle} — ${currentEventDate.day} ${currentEventDate.month_short || ''}` : data.title;
     const unitPrice = (currentEventDate && currentEventDate.price) ? parseFloat(currentEventDate.price) : data.price;
     addToCart(currentEventId + (currentEventDate ? '-' + currentEventDate.day : ''), label, unitPrice, 'event');
     document.getElementById('eventPageModal').classList.remove('show');
